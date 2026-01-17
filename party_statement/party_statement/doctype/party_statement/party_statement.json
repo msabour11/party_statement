@@ -1,0 +1,310 @@
+{
+    "actions": [],
+    "creation": "2024-01-20 10:00:00.000000",
+    "doctype": "DocType",
+    "engine": "InnoDB",
+    "field_order": [
+        "section_party_info",
+        "naming_series",
+        "party_type",
+        "party",
+        "column_break_pi1",
+        "company",
+        "customer_approved",
+        "section_date_filter",
+        "from_date",
+        "to_date",
+        "column_break_df1",
+        "finance_book",
+        "section_options",
+        "show_future_payments",
+        "include_journal_entries",
+        "section_report_info",
+        "report_date",
+        "amended_from",
+        "section_opening_balance",
+        "regular_opening_balance",
+        "opening_invoice_balance",
+        "column_break_ob1",
+        "current_opening_entries",
+        "opening_balance",
+        "section_transactions",
+        "section_payment_entries",
+        "payment_entries",
+        "section_invoices",
+        "invoices",
+        "section_journal_entries",
+        "journal_entries",
+        "section_totals",
+        "total_debit",
+        "column_break_t1",
+        "total_credit",
+        "column_break_t2",
+        "closing_balance",
+        "docstatus"
+    ],
+    "fields": [
+        {
+            "fieldname": "section_party_info",
+            "fieldtype": "Section Break",
+            "label": "Party Information"
+        },
+        {
+            "fieldname": "party_type",
+            "fieldtype": "Select",
+            "in_list_view": 1,
+            "label": "Party Type",
+            "options": "Customer\nSupplier",
+            "reqd": 1
+        },
+        {
+            "fieldname": "naming_series",
+            "fieldtype": "Select",
+            "label": "Series",
+            "options": "CUST-STMT-.YYYY.-\nSUPP-STMT-.YYYY.-",
+            "default": "CUST-STMT-.YYYY.-",
+            "depends_on": "eval:doc.party_type",
+            "fetch_from": "eval:doc.party_type == 'Customer' ? 'CUST-STMT-.YYYY.-' : 'SUPP-STMT-.YYYY.-'",
+            "reqd": 1
+        },
+        {
+            "fieldname": "party",
+            "fieldtype": "Dynamic Link",
+            "in_list_view": 1,
+            "label": "Party",
+            "options": "party_type",
+            "reqd": 1
+        },
+        {
+            "fieldname": "column_break_pi1",
+            "fieldtype": "Column Break"
+        },
+        {
+            "fieldname": "company",
+            "fieldtype": "Link",
+            "label": "Company",
+            "options": "Company",
+            "reqd": 1
+        },
+        {
+            "fieldname": "customer_approved",
+            "fieldtype": "Check",
+            "label": "Customer Approved",
+            "default": "0",
+            "description": "Document can only be submitted when approved"
+        },
+        {
+            "fieldname": "section_date_filter",
+            "fieldtype": "Section Break",
+            "label": "Date Range"
+        },
+        {
+            "fieldname": "from_date",
+            "fieldtype": "Date",
+            "label": "From Date",
+            "reqd": 1
+        },
+        {
+            "fieldname": "to_date",
+            "fieldtype": "Date",
+            "label": "To Date",
+            "reqd": 1
+        },
+        {
+            "fieldname": "column_break_df1",
+            "fieldtype": "Column Break"
+        },
+        {
+            "fieldname": "finance_book",
+            "fieldtype": "Link",
+            "label": "Finance Book",
+            "options": "Finance Book"
+        },
+        {
+            "fieldname": "section_options",
+            "fieldtype": "Section Break",
+            "label": "Additional Options",
+            "collapsible": 1
+        },
+        {
+            "default": "0",
+            "fieldname": "show_future_payments",
+            "fieldtype": "Check",
+            "label": "Show Future Payments"
+        },
+        {
+            "default": "1",
+            "fieldname": "include_journal_entries",
+            "fieldtype": "Check",
+            "label": "Include Journal Entries"
+        },
+        {
+            "fieldname": "section_report_info",
+            "fieldtype": "Section Break",
+            "label": "Report Information"
+        },
+        {
+            "fieldname": "report_date",
+            "fieldtype": "Date",
+            "label": "Report Date",
+            "read_only": 1
+        },
+        {
+            "fieldname": "amended_from",
+            "fieldtype": "Link",
+            "label": "Amended From",
+            "no_copy": 1,
+            "options": "Party Statement",
+            "print_hide": 1,
+            "read_only": 1
+        },
+        {
+            "fieldname": "section_opening_balance",
+            "fieldtype": "Section Break",
+            "label": "Opening Balance Details"
+        },
+        {
+            "fieldname": "regular_opening_balance",
+            "fieldtype": "Currency",
+            "label": "Regular Opening Balance",
+            "read_only": 1,
+            "description": "Opening balance from regular transactions"
+        },
+        {
+            "fieldname": "opening_invoice_balance",
+            "fieldtype": "Currency",
+            "label": "Opening Invoice Balance",
+            "read_only": 1,
+            "description": "Balance from opening invoices before from date"
+        },
+        {
+            "fieldname": "column_break_ob1",
+            "fieldtype": "Column Break"
+        },
+        {
+            "fieldname": "current_opening_entries",
+            "fieldtype": "Currency",
+            "label": "Current Period Opening Entries",
+            "read_only": 1,
+            "description": "Opening entries within selected date range"
+        },
+        {
+            "fieldname": "opening_balance",
+            "fieldtype": "Currency",
+            "label": "Total Opening Balance",
+            "read_only": 1,
+            "bold": 1
+        },
+        {
+            "fieldname": "section_transactions",
+            "fieldtype": "Section Break",
+            "label": "Transactions",
+            "collapsible": 0
+        },
+        {
+            "fieldname": "section_payment_entries",
+            "fieldtype": "Section Break",
+            "label": "Payment Entries",
+            "collapsible": 0
+        },
+        {
+            "fieldname": "payment_entries",
+            "fieldtype": "Table",
+            "label": "Payment Entries",
+            "options": "Party Statement Payment Entry"
+        },
+        {
+            "fieldname": "section_invoices",
+            "fieldtype": "Section Break",
+            "label": "Invoices",
+            "collapsible": 0
+        },
+        {
+            "fieldname": "invoices",
+            "fieldtype": "Table",
+            "label": "Invoices",
+            "options": "Party Statement Invoice"
+        },
+        {
+            "fieldname": "section_journal_entries",
+            "fieldtype": "Section Break",
+            "label": "Journal Entries",
+            "collapsible": 0
+        },
+        {
+            "fieldname": "journal_entries",
+            "fieldtype": "Table",
+            "label": "Journal Entries",
+            "options": "Party Statement Journal Entry"
+        },
+        {
+            "fieldname": "section_totals",
+            "fieldtype": "Section Break",
+            "label": "Totals"
+        },
+        {
+            "fieldname": "total_debit",
+            "fieldtype": "Currency",
+            "label": "Total Debit",
+            "read_only": 1
+        },
+        {
+            "fieldname": "column_break_t1",
+            "fieldtype": "Column Break"
+        },
+        {
+            "fieldname": "total_credit",
+            "fieldtype": "Currency",
+            "label": "Total Credit",
+            "read_only": 1
+        },
+        {
+            "fieldname": "column_break_t2",
+            "fieldtype": "Column Break"
+        },
+        {
+            "fieldname": "closing_balance",
+            "fieldtype": "Currency",
+            "label": "Closing Balance",
+            "read_only": 1,
+            "bold": 1
+        },
+        {
+            "fieldname": "docstatus",
+            "fieldtype": "Int",
+            "label": "Document Status",
+            "no_copy": 1,
+            "print_hide": 1,
+            "default": 0
+        }
+    ],
+    "is_submittable": 1,
+    "links": [],
+    "modified": "2024-01-20 10:00:00.000000",
+    "modified_by": "Administrator",
+    "module": "Party Statement",
+    "name": "Party Statement",
+    "name_case": "",
+    "owner": "Administrator",
+    "permissions": [
+        {
+            "create": 1,
+            "delete": 1,
+            "email": 1,
+            "print": 1,
+            "read": 1,
+            "role": "System Manager",
+            "share": 1,
+            "write": 1,
+            "submit": 1,
+            "cancel": 1,
+            "amend": 1
+        }
+    ],
+    "sort_field": "modified",
+    "sort_order": "DESC",
+    "states": [],
+    "track_changes": 1,
+    "title_field": "party",
+    "search_fields": "party,party_type,company"
+}
